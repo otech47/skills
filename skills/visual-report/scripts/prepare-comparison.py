@@ -133,10 +133,7 @@ def skill_snapshots(skill_root, original_root=None):
     shared.update({f"scripts/node_modules/{name}": data for name, data in dependencies.items()})
     shared["references/render-checks.md"] = file_snapshot(skill_root / "references/render-checks.md")
     shared["references/prose-style.md"] = file_snapshot(skill_root / "references/prose-style.md")
-    for name in ("google-devdocs.md", "ast100.md"):
-        source = skill_root / "references" / name
-        if source.exists() or source.is_symlink():
-            shared[f"references/{name}"] = file_snapshot(source)
+    shared["references/google-devdocs.md"] = file_snapshot(skill_root / "references/google-devdocs.md")
     for name in ("flair-chrome.md", "flair-chrome.md.off"):
         source = skill_root / "references" / name
         if source.exists() or source.is_symlink():

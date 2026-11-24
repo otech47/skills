@@ -6,7 +6,7 @@ const { createHash } = require('node:crypto');
 const inspectPage = require('./render-page.cjs');
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
-const options = { timeout: 60000, geometry: false, widths: [], theme: 'dark', cache: true, 'max-size': 150, 'closed-cap': 1800 };
+const options = { timeout: 60000, geometry: false, widths: [], theme: 'dark', cache: true, 'max-size': 1174, 'closed-cap': 1800 };
 let source, output, basename, browser, run, axeSource;
 const result = { source: {}, checks: [], views: [], errors: [], status: 'error', exitCode: 2, reviewRequired: true };
 const started = Date.now();

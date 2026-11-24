@@ -2,7 +2,7 @@
 
 This file is the whole mechanism, and it is optional. If you are reading it, flair is on for this report. If it has been renamed to `flair-chrome.md.off`, flair is off. Skip this file entirely and build the report exactly as the rest of this skill describes, with no chrome.
 
-**Toggle:** `report-flair on|off|status` (`~/.local/bin/report-flair`). Same rename-is-the-switch mechanism as `report-style`. Never edit this file to turn it off. Rename it instead.
+**Toggle:** `report-flair on|off|status` (`~/.local/bin/report-flair`). It renames this file to `flair-chrome.md.off` and back. Never edit this file to turn it off. Rename it instead.
 
 ## How to use it
 

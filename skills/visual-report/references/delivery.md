@@ -4,7 +4,7 @@
 
 Use `scratch new <slug> "<task>"`. Put the HTML in `reports/`, planning records and structured appendices in `files/`, and screenshots in `screenshots/` or the renderer's documented output directory. Complete the manifest with artifacts, checks, and outcome. If scratch is unavailable, use `~/.agent-scratch/<slug>-report.html` and report the fallback.
 
-Keep one self-contained HTML file with inline CSS and visuals. Aim for tens of KB, normally under 150 KB before video payloads. Requested video can exceed this size target. Large embedded runtimes are defects. Meaningful external source links are allowed; rendering must not depend on network assets.
+Keep one self-contained HTML file with inline CSS and visuals. Keep it under about 1.15 MB before video payloads; inline screenshots take most of that. Requested video can exceed this size target. Large embedded runtimes are defects. Meaningful external source links are allowed; rendering must not depend on network assets.
 
 Publication requires authorization for this artifact in the current request. Opening, showing, or finishing means the local file. Do not infer permission from an earlier report's deployment.
 
@@ -16,7 +16,7 @@ When video is requested, read `../../explain-with-video/references/browser-deliv
 
 Apply the `prose-style` skill. Use lowercase prose, short direct sentences, no em or en dashes, no mannered prose, and no narration of the session.
 
-Read the active local style guide on every report: `references/google-devdocs.md`, otherwise `references/ast100.md`. A `.off` file is inactive. If both exist, use Google; if neither exists, use the house prose style. Do not fetch a style guide. `report-style` owns the toggle; do not edit the skill to switch styles.
+Read the local style guide on every report: `references/google-devdocs.md`. Do not fetch a style guide.
 
 The reader was not in this conversation. State the subject, define unfamiliar terms, link sources, and include dates that affect interpretation. Do not record promises kept, writer confidence, rejected drafts, or decisions about producing the artifact. A report about an actual design proposal can explain that design and its limits without narrating the author's session.
 

@@ -4,8 +4,6 @@ This file is the whole rule set, transcribed from developers.google.com/style. I
 
 Applies to the prose in a visual report: the thesis, body copy, callouts, captions, table cells, headings, and summaries. It does not apply to code, commands, config values, log lines, proper nouns, or numbers. Those stay verbatim.
 
-**Toggle:** this file's presence is the whole switch. Run `report-style google|ast100|off|status` (`~/.local/bin/report-style`). It renames this file to `google-devdocs.md.off` and back, and guarantees at most one style file is active. If you are reading this file, Google style is on for this report. Apply the table below. If it is missing from the visual-report skill directory, it is off, so write in the report's normal voice per the rest of this skill and skip this file entirely.
-
 ## Rules to apply while drafting
 
 | Rule | Do | Don't |
