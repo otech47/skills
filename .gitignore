@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 node_modules/
+
+# a skill's local/ folder holds settings for one machine and is never published
+skills/*/local/
