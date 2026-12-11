@@ -28,6 +28,8 @@ An exception from either function fails the phrase with its message. `scripts/sa
 
 `scripts/align.py` supplies the word timestamps. Whisper large-v3-turbo transcribes each phrase on its own, without seeing the script, and the script's words take the times of the letters Whisper heard. Whisper writes numbers as digits and the aligner spells them out before comparing. The aligner runs through `uv` from the script's inline dependencies. It uses `mlx-whisper`, which needs Apple silicon, and downloads the Whisper model into the Hugging Face cache on first use.
 
+Whisper transcribes in English unless `--language` names the narration's language, such as `pt` for Brazilian Portuguese. A narration in another language needs that option, or Whisper translates it and every take fails.
+
 A take passes when Whisper's transcript holds at least `--min-match` of the script's letters, 0.9 by default. A take below that is made again with the next seed, up to `--attempts`, and the phrase fails when no take passes. An engine that ignores the seed makes the same take every time. `timing.json` records the seed, the match and Whisper's transcript of every phrase. A failed phrase leaves its best take and transcript in the cache under `rejected-`. Read that transcript before rewording the phrase: a homophone or a spelling difference fails differently from a skipped or repeated word.
 
 A passing take can still say a different word. Read Whisper's transcript of every phrase whose match is below 1.0. A homophone such as red and read is harmless. A word that changes the meaning is not: in one video the voice contracted "what the client is promised" so that every take sounded like "has promised". Try other seeds with `--seed`, then reword the phrase.

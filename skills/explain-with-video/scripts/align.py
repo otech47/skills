@@ -132,7 +132,7 @@ def main():
         if not line.strip():
             continue
         request = json.loads(line)
-        result = mlx_whisper.transcribe(request["audio"], path_or_hf_repo=MODEL, language="en", word_timestamps=True,
+        result = mlx_whisper.transcribe(request["audio"], path_or_hf_repo=MODEL, language=request.get("language", "en"), word_timestamps=True,
                                         condition_on_previous_text=False, verbose=None)
         words, match = align(result, request["text"], duration(request["audio"]))
         print(json.dumps({"words": words, "match": round(match, 4), "heard": result.get("text", "").strip(), "model": MODEL}), flush=True)

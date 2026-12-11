@@ -86,11 +86,11 @@ class Aligner:
     def __init__(self, log):
         self.log, self.process = log, None
 
-    def words(self, audio, text):
+    def words(self, audio, text, language="en"):
         if self.process is None:
             self.process = subprocess.Popen(["uv", "run", "--quiet", "--script", str(SKILL_SCRIPTS / "align.py")], stdin=subprocess.PIPE,
                                             stdout=subprocess.PIPE, stderr=self.log.open("a"), text=True)
-        self.process.stdin.write(json.dumps({"audio": str(audio), "text": text}) + "\n")
+        self.process.stdin.write(json.dumps({"audio": str(audio), "text": text, "language": language}) + "\n")
         self.process.stdin.flush()
         line = self.process.stdout.readline()
         if not line:
@@ -132,6 +132,8 @@ def aligned_speech(text, args, cache):
     A take whose transcript matches less than --min-match of the script is made again with the next seed."""
     identity = {"format_version": 2, "provider": args.module.NAME, "voice": args.voice, **args.voice_identity, "seed": args.seed,
                 "attempts": args.attempts, "min_match": args.min_match, "aligner": "align.py whisper-large-v3-turbo", "text": text}
+    if args.language != "en":
+        identity["language"] = args.language
     key = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
     audio_path, words_path, meta_path = cache / (key + ".wav"), cache / (key + ".words.json"), cache / (key + ".json")
     if audio_path.exists() and words_path.exists() and meta_path.exists():
@@ -146,7 +148,7 @@ def aligned_speech(text, args, cache):
         pcm, rate = pcm_from_wav(bytes(audio))
         take_path = cache / f"take-{key}-{seed}.wav"
         take_path.write_bytes(wav_bytes(pcm, rate))
-        result = args.aligner.words(take_path, text)
+        result = args.aligner.words(take_path, text, args.language)
         takes.append({"seed": seed, "match": result["match"], "heard": result["heard"], "path": take_path, "pcm": pcm, "rate": rate, "words": result["words"]})
         if result["match"] >= args.min_match:
             break
@@ -356,6 +358,7 @@ def main():
     parser.add_argument("--seed", type=int, default=47, help="Provider modules only: the seed of the first take.")
     parser.add_argument("--attempts", type=int, default=3, help="Provider modules only: takes per phrase before the phrase fails.")
     parser.add_argument("--min-match", type=float, default=0.9, help="Provider modules only: share of script letters the transcript of a take must contain.")
+    parser.add_argument("--language", default="en", help="Provider modules only: the narration language, as a Whisper language code such as en or pt.")
     parser.add_argument("--fps", type=int, default=30, help="Pad scene WAVs to whole video frames.")
     parser.add_argument("--base-url", help=f"Defaults to {KOKORO_URL} for Kokoro. A provider module chooses its own default.")
     parser.add_argument("--cache", type=Path)
